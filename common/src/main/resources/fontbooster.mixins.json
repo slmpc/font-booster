@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.github.fontbooster.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["FontTextureMixin", "TrueTypeGlyphProviderMixin", "MinecraftMixin", "WorldTextMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

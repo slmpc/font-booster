@@ -1,0 +1,15 @@
+{
+  "fontbooster.configuration.title": "FontBooster Settings",
+  "fontbooster.configuration.section.fontbooster.client.toml": "Client",
+  "fontbooster.configuration.section.fontbooster.client.toml.title": "FontBooster Settings",
+  "fontbooster.configuration.ttfMsdf": "Use MSDF for TTF fonts",
+  "fontbooster.configuration.ttfMsdf.tooltip": "Render resource pack TrueType fonts with MSDF independently of bitmap filtering. With Iris shaders active, world text uses vanilla TTF and the GUI keeps MSDF.",
+  "fontbooster.configuration.showPendingGlyphs": "Show pending glyph boxes",
+  "fontbooster.configuration.showPendingGlyphs.tooltip": "Show boxes while MSDF glyphs are being generated or waiting for upload. Turn off to leave blank space with the same width.",
+  "fontbooster.configuration.maxGlyphUploadsPerFrame": "Glyph upload limit per frame",
+  "fontbooster.configuration.maxGlyphUploadsPerFrame.tooltip": "Shared by all MSDF fonts. Set to 0 to upload all ready glyphs each frame.",
+  "fontbooster.configuration.enabled": "Clear bitmap fonts",
+  "fontbooster.configuration.enabled.tooltip": "Improve the clarity of scaled bitmap fonts in the GUI. Turn off to use vanilla rendering.",
+  "fontbooster.configuration.method": "Rendering method",
+  "fontbooster.configuration.method.tooltip": "SHADER uses a custom shader to sharpen stroke edges when clear fonts are enabled."
+}

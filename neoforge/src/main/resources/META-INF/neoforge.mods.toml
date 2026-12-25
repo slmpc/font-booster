@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "${fml}"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "fontbooster"
+version = "${version}"
+displayName = "FontBooster"
+description = "Sharpens scaled GUI bitmaps and offers MSDF rendering for resource pack TrueType fonts."
+
+[[mixins]]
+config = "fontbooster.mixins.json"
+
+[[dependencies.fontbooster]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft}]"
+side = "CLIENT"
+
+[[dependencies.fontbooster]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoForge},)"
+side = "CLIENT"

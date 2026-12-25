@@ -1,0 +1,15 @@
+{
+  "fontbooster.configuration.title": "FontBooster 设置",
+  "fontbooster.configuration.section.fontbooster.client.toml": "客户端",
+  "fontbooster.configuration.section.fontbooster.client.toml.title": "FontBooster 设置",
+  "fontbooster.configuration.ttfMsdf": "使用 MSDF 渲染 TTF 字体",
+  "fontbooster.configuration.ttfMsdf.tooltip": "使用 MSDF 绘制资源包中的 TrueType 字体。开启 Iris 光影时，世界文字自动使用原版 TTF，界面继续使用 MSDF。此选项独立于位图字体设置。",
+  "fontbooster.configuration.showPendingGlyphs": "显示等待中的字形占位框",
+  "fontbooster.configuration.showPendingGlyphs.tooltip": "等待 MSDF 字形生成或上传时显示方框。关闭后留空并保留字宽。",
+  "fontbooster.configuration.maxGlyphUploadsPerFrame": "每帧字形上传上限",
+  "fontbooster.configuration.maxGlyphUploadsPerFrame.tooltip": "所有 MSDF 字体共用此上限。设为 0 时，每帧上传全部已生成的字形。",
+  "fontbooster.configuration.enabled": "清晰位图字体",
+  "fontbooster.configuration.enabled.tooltip": "让界面中缩放后的位图字体更清晰。关闭后使用原版渲染。",
+  "fontbooster.configuration.method": "渲染方案",
+  "fontbooster.configuration.method.tooltip": "开启清晰字体后，SHADER 方案使用自定义着色器增强笔画边缘的对比度。"
+}
