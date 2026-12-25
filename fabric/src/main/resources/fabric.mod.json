@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "fontbooster",
   "name": "FontBooster",
+  "icon": "assets/fontbooster/icon.png",
   "version": "${version}",
   "description": "Sharpens scaled GUI bitmaps and offers MSDF rendering for resource pack TrueType fonts.",
   "license": "GPL-3.0-only",

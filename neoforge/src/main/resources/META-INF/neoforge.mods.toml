@@ -6,6 +6,7 @@ license = "GPL-3.0-only"
 modId = "fontbooster"
 version = "${version}"
 displayName = "FontBooster"
+logoFile = "assets/fontbooster/icon.png"
 description = "Sharpens scaled GUI bitmaps and offers MSDF rendering for resource pack TrueType fonts."
 
 [[mixins]]

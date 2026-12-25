@@ -1,45 +1,68 @@
+<img src="common/src/main/resources/assets/fontbooster/icon.png" width="96" alt="FontBooster pixel art logo">
+
 # FontBooster
 
-适用于 Minecraft Java 版 26.4.1 的客户端模组。可提升界面位图字体的清晰度，也支持使用多通道有符号距离场（MSDF）渲染 TrueType 字体。
+**Minecraft Java Edition 26.4.1** · Client only · Fabric and NeoForge · [简体中文](README.zh-CN.md)
 
-## 安装
+FontBooster sharpens scaled bitmap text in menus and chat. If your resource pack uses TrueType fonts, you can also smooth their edges with multi-channel signed distance fields (MSDF).
 
-将对应加载器的一个 JAR 放入客户端的 `mods` 目录，启动游戏即可生效。使用原版中文字体和 3 倍界面尺寸可以观察细笔画的变化。
+## See the difference
 
-- Fabric 版需要 Fabric Loader 0.20.1 或更高版本，以及适配 26.4.1 的 Fabric API。
-- NeoForge 版使用 NeoForge 26.4.1.1-beta 构建。
+**Default bitmap fonts.** At GUI Scale 3, look at the horizontal strokes in the Chinese menu labels. The filter is on by default. Results vary with the font and scale, and some sizes look identical.
 
-## 配置
+![The same Chinese and Japanese text in Minecraft with bitmap filtering off and on at GUI Scale 3](docs/images/bitmap.png)
 
-两个开关相互独立，全部关闭即可恢复原版字体渲染。
+**TrueType resource packs.** Compare the curved edges of “Adventure” and the diagonal strokes below it. Both sides use the same MiSans resource pack. Bring your own pack with a `ttf` provider and enable `ttfMsdf` to try it. FontBooster does not bundle a font.
 
-- `enabled` 默认开启，用于改善原版中文等高采样率位图字体在界面缩放后的清晰度。`method` 只控制位图增强，目前支持 `SHADER`。
-- `ttfMsdf` 默认关闭。开启后，界面和世界内由资源包 `ttf` 提供器提供的字形使用 MSDF 渲染。请先启用包含 TrueType 字体的资源包。仅使用原版位图字体时，此开关没有可见效果。
+![MiSans rendered with vanilla TTF on the left and FontBooster MSDF on the right](docs/images/truetype.png)
 
-使用 Iris 光影时，实体名牌、告示牌等世界文字自动使用原版 TTF 渲染，菜单和聊天栏继续使用 MSDF。关闭光影后，世界文字自动恢复 MSDF。
+**More typefaces.** Compare the serifs on the capital I, the curves in the ampersand and the diagonal in 2. Each pair uses the same text, font size and oversampling setting.
 
-开启 `ttfMsdf` 后，后台线程按需生成 MSDF 字形，渲染线程每帧将已生成的字形上传到字体图集。重载资源后会重新生成字形。
+![Georgia, Consolas, Trebuchet MS, Comic Sans MS in vanilla TTF and MSDF](docs/images/typefaces.png)
 
-- `showPendingGlyphs` 默认为 `true`。设为 `false` 后，等待生成和上传的字形会留空并保留字宽。字体真正缺字时仍显示原版缺字符号。
-- `maxGlyphUploadsPerFrame` 默认为 `0`，每帧上传全部已生成的字形。设为正整数可限制每帧的上传数量，界面和世界中的所有 MSDF 字体共用此上限。较低的上限可分散上传开销，但会延长新字形的等待时间。
+**Iris shaders.** With a shader pack active, world text such as signs and name tags automatically uses vanilla TTF so it stays visible. Menus and chat keep MSDF. Turning shaders off restores MSDF in the world.
 
-- **NeoForge** 在模组列表中选择 FontBooster，打开配置页，修改后点击“完成”即可刷新字体。配置文件为 `config/fontbooster-client.toml`。
-- **Fabric** 首次启动后编辑 `config/fontbooster.properties`，保存后按 `F3 + T` 重载资源，或重启游戏。
+![In-game text display and entity name tag with shaders off and with Complementary Unbound enabled](docs/images/iris.png)
 
-例如，在 Fabric 上隐藏占位框并限制每帧最多上传 8 个字形时，可使用以下配置。旧配置可直接补上缺少的项。
+The examples were captured in Minecraft on NeoForge. Open the images at full size to inspect the edges. The close-ups use nearest-neighbor enlargement.
+
+## Install
+
+Put **one** matching JAR in your client's `mods` folder. No server installation is required.
+
+| Loader | Requirements for Minecraft 26.4.1 | Change settings |
+| --- | --- | --- |
+| Fabric | Fabric Loader 0.20.1 or newer and Fabric API | After the first launch, edit `config/fontbooster.properties`. Press **F3 + T** to reload resources or restart the game. |
+| NeoForge | NeoForge 26.4.1.1-beta or newer for this Minecraft version | Open **Mods → FontBooster → Config** and click **Done** to apply. The file is `config/fontbooster-client.toml`. |
+
+## Settings
+
+The bitmap filter and TrueType renderer work independently. Set both `enabled` and `ttfMsdf` to `false` to restore vanilla rendering.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `enabled` | `true` | Sharpens scaled, high-resolution bitmap glyphs in the GUI. |
+| `method` | `SHADER` | Selects the bitmap filter. `SHADER` is the only available method. |
+| `ttfMsdf` | `false` | Enables MSDF for TrueType fonts supplied by resource packs. Bitmap-only packs are unaffected. |
+| `showPendingGlyphs` | `true` | Shows a temporary box while an MSDF glyph is being prepared. Turn it off to leave a gap of the same width. Missing characters still show the game's missing glyph. |
+| `maxGlyphUploadsPerFrame` | `0` | Limits uploads across all MSDF fonts. Zero uploads every ready glyph. A lower positive limit spreads work over more frames and may delay new characters. |
+
+FontBooster generates MSDF glyphs in the background as characters appear. Reloading resources clears the glyph cache. To try both renderers on Fabric with temporary boxes hidden and up to eight uploads per frame, use these settings in `config/fontbooster.properties`.
 
 ```properties
-enabled=false
+enabled=true
 method=SHADER
 ttfMsdf=true
 showPendingGlyphs=false
 maxGlyphUploadsPerFrame=8
 ```
 
-## 开发
+## Build from source
 
-使用 JDK 25。在项目根目录运行 `.\gradlew.bat buildRelease`，macOS 和 Linux 使用 `sh gradlew buildRelease`。两个安装包位于 `build/libs/`。
+Use JDK 25. Run `.\gradlew.bat buildRelease` on Windows or `sh gradlew buildRelease` on macOS and Linux. Both installable JARs are written to `build/libs/`.
 
-开发客户端可分别用 `:fabric:runClient` 或 `:neoforge:runClient` 任务启动。两端编译同一份 `common/src/main` 下的 Java 代码和着色器，加载器元数据放在各自的子项目中。游戏和依赖版本由 `gradle/libs.versions.toml` 管理。
+Use the Gradle tasks `:fabric:runClient` and `:neoforge:runClient` to launch a development client. Both loaders compile the shared Java and shader sources in `common/src/main`. Dependency versions live in [gradle/libs.versions.toml](gradle/libs.versions.toml).
 
-FontBooster 使用 GPL-3.0-only 许可证，详见 [LICENSE](LICENSE)。两个安装包均内嵌 slmpc 的 `msdfgen-java`（MIT），无需另行安装。
+## License
+
+FontBooster is licensed under [GPL-3.0-only](LICENSE). Both JARs include slmpc's `msdfgen-java` (MIT).
